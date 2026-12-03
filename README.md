@@ -1,195 +1,102 @@
-# 🌌 Modelling Black Hole Systems
+# Modelling Black Hole Systems
 
-<div align="center">
+Python code that predicts how a small particle moves around a black hole. The path it follows is called a geodesic, so the code is calculating geodesics.
 
-### *Exploring the cosmos through computational physics*
+I did this in two parts:
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rhizmeri-kerrnewman.streamlit.app/)
+1. **Summer project:** a non-rotating black hole (Schwarzschild), built up from a mass on a spring and Newtonian gravity.
+2. **Individual project:** the same model extended to black holes that spin, carry charge, or both (Kerr, Reissner-Nordström and Kerr-Newman), plus a web app to play with it.
 
-**Numerical simulations of gravitational systems from classical mechanics to General Relativity**
+You can try the app without installing anything: https://rhizmeri-kerrnewman.streamlit.app/
 
-[📚 Documentation](https://www.overleaf.com/read/qrrrbnmgjrsc#8aba69) • [🎨 Gallery](#gallery) • [🚀 Try it Now](#quick-start)
+A two-page summary of the summer project is in [docs/summer_project_summary.pdf](docs/summer_project_summary.pdf).
 
-</div>
+## Units
 
----
+Everything uses G = M = c = 1. Distances are in units of GM/c², so the event horizon of a non-rotating black hole is at r = 2.
 
-## ✨ Overview
+## Part 1: Summer project (Schwarzschild)
 
-This project provides a comprehensive suite of physics simulations that take you on a journey from simple harmonic oscillators to the exotic dynamics of particles orbiting Kerr-Newman black holes. Using advanced numerical methods, we solve the equations of motion that govern everything from pendulums to spacetime itself.
+The scripts are in `Code/` and build on each other:
 
-### 🎯 What's Inside
+| File | What it does |
+|---|---|
+| `spring.py` | A mass on a spring, solved with Euler, RK2, RK3 and RK4. Used to compare how fast each method drifts from the exact answer. |
+| `spring_rkf45.py` | The same spring solved with an adaptive step size (Runge-Kutta-Fehlberg 4(5)). |
+| `PolarNewton.py` | Newtonian orbit around a mass, in 2D, with RK4. |
+| `Einstein.py` | The same orbit with the general relativity equations for a non-rotating black hole, in 2D, with RK4. |
+| `schwarzschild_3D.py` | The full 3D Schwarzschild orbit, with the adaptive step size. |
 
-| Module | Physics | Notebook |
-|--------|---------|----------|
-| 🌊 **Harmonic Oscillator** | Classical oscillatory motion | [![Open In Colab](https://img.shields.io/badge/Launch-Colab-yellow?logo=googlecolab)](https://colab.research.google.com/drive/1xvlqpfMqOnx59OJxMHgjekW3rd_MyftZ?usp=sharing) |
-| 🪐 **Newtonian Mechanics** | Two-body gravitational systems | [![Open In Colab](https://img.shields.io/badge/Launch-Colab-yellow?logo=googlecolab)](https://colab.research.google.com/drive/10RsNSvxDumjGO4HD2lw8fHDyAzQOlGa5?usp=sharing) |
-| ⚫ **General Relativity** | Geodesics in Kerr-Newman spacetime | [![Open In Colab](https://img.shields.io/badge/Launch-Colab-yellow?logo=googlecolab)](https://colab.research.google.com/drive/1w6Ievq9PhwIuHyOWmgIqoFc1Dl43VR9v?usp=sharing) |
+**Adaptive step size.** I started with fixed-step RK4. Orbits are a bad fit for that because the particle moves fast near the black hole and slowly far away. The adaptive version works out each step twice, once with a 4th order and once with a 5th order estimate. If the two answers disagree by more than the tolerance, the step shrinks and is retried. If they agree closely, the step grows.
 
----
+**Newton against Einstein.** With Newtonian gravity an orbit is a closed ellipse. With the general relativity equations the ellipse rotates a little more each lap (precession), and some starting speeds make the particle fall in.
 
-## 🌟 Key Features
+![Newtonian orbit](images/ellipse_newton.png)
 
-### General Relativity Module (Flagship)
+*Newtonian orbit: a closed ellipse.*
 
-- **⚡ Kerr-Newman Black Holes**: Simulates particles around rotating, charged black holes
-- **🎯 Adaptive Integration**: Uses Runge-Kutta-Fehlberg (RKF45) for high-precision trajectories
-- **📊 Multiple Visualizations**: 2D orbital plots, 3D trajectories, and animated orbits
-- **⏱️ Proper Time Calculations**: Tracks both coordinate time and proper time
-- **🎪 Event Horizon Detection**: Automatically identifies when particles cross the point of no return
-- **🎨 Custom Patterns**: Discover exotic orbital geometries by tuning parameters
+![Schwarzschild orbit](images/precessingOrbit.png)
 
-### Physics Under the Hood
+*Schwarzschild orbit: the ellipse rotates every lap.*
 
-```python
-# Schwarzschild metric → Kerr metric → Kerr-Newman metric
-ds² = -(1 - 2M/r)dt² + (1 - 2M/r)⁻¹dr² + r²dΩ²  # Schwarzschild
-     ↓
-ds² = -Δ/Σ dt² + Σ/Δ dr² + Σdθ² + ...          # Kerr (rotating)
-     ↓
-ds² = ... (+ electromagnetic contributions)      # Kerr-Newman (rotating + charged)
-```
+![Plunging orbit](images/unstableOrbit_0.8theta.png)
 
----
+*Start at r = 8 with 0.8 times the circular speed: the particle falls in.*
 
-## 🚀 Quick Start
+Circular orbits only exist beyond r = 3, and they are only stable beyond r = 6.
 
-### Option 1: Web Application (Easiest)
+Colab notebooks for the early steps: [harmonic oscillator](https://colab.research.google.com/drive/1xvlqpfMqOnx59OJxMHgjekW3rd_MyftZ?usp=sharing), [Newtonian orbit](https://colab.research.google.com/drive/10RsNSvxDumjGO4HD2lw8fHDyAzQOlGa5?usp=sharing), [Schwarzschild orbit](https://colab.research.google.com/drive/1w6Ievq9PhwIuHyOWmgIqoFc1Dl43VR9v?usp=sharing).
 
-Try the interactive web app - no installation required!
+## Part 2: Individual project (spin and charge)
 
-**🌐 [Launch Streamlit App](https://rhizmeri-kerrnewman.streamlit.app/)**
+One model covers four kinds of black hole. Each is the same code with different settings:
 
-### Option 2: Google Colab (Recommended)
+| Black hole | Spin `a` | Charge `Q_BH` |
+|---|---|---|
+| Schwarzschild | 0 | 0 |
+| Kerr (spinning) | above 0 | 0 |
+| Reissner-Nordström (charged) | 0 | above 0 |
+| Kerr-Newman (spinning and charged) | above 0 | above 0 |
 
-Click any of the "Launch Colab" badges above to run the notebooks in your browser. No local setup needed!
+The particle can also carry charge `q` (+1, -1 or 0), so it can be attracted to or pushed away from a charged black hole.
 
-### Option 3: Local Installation
+The spin and charge must satisfy `a² + Q_BH² < 1`. Past that the black hole has no horizon, and the Kerr-Newman script and the app stop with an error. The outer horizon sits at `r+ = 1 + sqrt(1 - a² - Q_BH²)`.
+
+The orbit is followed in proper time (the particle's own clock) using the adaptive step size from part 1. The code tracks energy, angular momentum and the Carter constant, which stay fixed along an orbit, and it stops the run if the particle gets within 0.05 of the outer horizon.
+
+| File | What it does |
+|---|---|
+| `Code/kerr_3D.py` | Kerr black hole (charge fixed at 0). |
+| `Code/kerrNewman_3D.py` | Kerr-Newman. Set `a = 0` for a charged-only black hole, or `Q_BH = 0` for Kerr. |
+| `kerrNewman_app/` | Streamlit web app using the same engine. Pick the black hole type, spin, charge, starting position and speed, then see the orbit in 3D. It has a few preset orbits. |
+
+## Running it
+
+You need Python 3 with `numpy` and `matplotlib`.
 
 ```bash
-# Clone the repository
 git clone https://github.com/RodHiz/Modelling-Black-Hole-Systems.git
 cd Modelling-Black-Hole-Systems
-
-# Install dependencies
-pip install numpy matplotlib scipy plotly
-
-# Run the notebooks with Jupyter
-jupyter notebook
+pip install numpy matplotlib
+python Code/schwarzschild_3D.py
 ```
 
----
+The starting values (radius, speed, spin, charge) are set near the top of each script, so edit them and run it again.
 
-## 🎮 Usage
+To run the app on your own computer:
 
-### Simulating Black Hole Orbits
+```bash
+cd kerrNewman_app
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-The General Relativity notebook is fully commented and ready to use. Here's how to get started:
+## Limits
 
-1. **Launch the notebook** (see Quick Start above)
-2. **Adjust parameters** in the "Main Program" section:
-   ```python
-   M = 1.0      # Black hole mass
-   a = 0.9      # Spin parameter (0 to 1)
-   Q = 0.5      # Charge
-   r0 = 10.0    # Initial radial distance
-   ```
-3. **Run all cells** to generate your simulation
-4. **Explore!** Change parameters to discover different orbital patterns
+- Only particles with mass are modelled. There are no light rays, so no photon orbits.
+- `schwarzschild_3D.py` has no horizon check. A particle that plunges in is not stopped at r = 2, where the equations break down.
+- In the Kerr and Kerr-Newman scripts the starting energy and angular momentum come from an approximate circular orbit, then get corrected so the starting speed fits the metric. Expect small drifts in the conserved quantities over very long runs.
 
-### 🎨 Pro Tips
+## Licence
 
-- **Stable orbits**: Try `r0 = 10`, `a = 0.5`, small initial velocities
-- **Precessing orbits**: Increase spin parameter `a` 
-- **Plunge orbits**: Start closer to the event horizon
-- **Exotic patterns**: Play with charge `Q` and angular momentum
-
----
-
-## 🖼️ Gallery
-
-Discover the beautiful complexity of spacetime! Check out the [images folder](https://github.com/RodHiz/Modelling-Black-Hole-Systems/tree/main/images) for a collection of interesting orbital patterns generated by the simulations.
-
-*Examples of phenomena you can simulate:*
-- 🌀 Orbital precession (like Mercury around the Sun, but extreme!)
-- 🎯 Photon spheres and unstable circular orbits
-- 🌊 Frame-dragging effects from rotating black holes
-- ⚡ Electromagnetic influence on charged particle trajectories
-- 🕳️ Plunge trajectories into the event horizon
-
----
-
-## 📖 Documentation
-
-For a deep dive into the mathematics and physics behind these simulations, check out the comprehensive LaTeX documentation:
-
-**[📄 Read the Full Documentation](https://www.overleaf.com/read/qrrrbnmgjrsc#8aba69)**
-
-Topics covered:
-- Derivation of the equations of motion
-- Geodesic equations in curved spacetime
-- Numerical integration methods (RKF45)
-- Kerr-Newman metric in Boyer-Lindquist coordinates
-- Physical interpretation of results
-
----
-
-## 🛠️ Technical Details
-
-### Numerical Methods
-
-- **Integration**: Runge-Kutta-Fehlberg (4,5) with adaptive step size
-- **Precision**: Configurable tolerance (default: 1e-6)
-- **Coordinate System**: Boyer-Lindquist coordinates for Kerr-Newman spacetime
-
-### Visualization
-
-- **2D Plots**: Matplotlib for orbital trajectories
-- **3D Plots**: Plotly for interactive 3D visualizations
-- **Animations**: Frame-by-frame orbital evolution
-
-### Performance
-
-- Optimized for moderate-duration simulations (~1000s of steps)
-- Adjustable precision vs. speed tradeoff via tolerance parameter
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Whether it's:
-- 🐛 Bug fixes
-- ✨ New features (additional metrics, more black hole types)
-- 📚 Documentation improvements
-- 🎨 New example notebooks or parameter sets
-
-Feel free to open an issue or submit a pull request!
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Numerical Recipes for algorithm guidance
-- The visualization community for Matplotlib and Plotly
-- Einstein, Kerr, and Newman for the physics 😉
-
----
-
-<div align="center">
-
-### ⭐ If you find this project interesting, please consider giving it a star!
-
-**Made with ❤️ and physics**
-
-[⬆ Back to Top](#-modelling-black-hole-systems)
-
-</div>
+MIT. See [LICENSE](LICENSE).
