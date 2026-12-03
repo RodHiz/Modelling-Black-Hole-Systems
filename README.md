@@ -11,6 +11,8 @@ You can try the app without installing anything: https://rhizmeri-kerrnewman.str
 
 A two-page summary of the summer project is in [docs/summer_project_summary.pdf](docs/summer_project_summary.pdf).
 
+Colab notebooks for the early steps: [harmonic oscillator](https://colab.research.google.com/drive/1xvlqpfMqOnx59OJxMHgjekW3rd_MyftZ?usp=sharing), [Newtonian orbit](https://colab.research.google.com/drive/10RsNSvxDumjGO4HD2lw8fHDyAzQOlGa5?usp=sharing), [Schwarzschild orbit](https://colab.research.google.com/drive/1w6Ievq9PhwIuHyOWmgIqoFc1Dl43VR9v?usp=sharing).
+
 ## Units
 
 Everything uses G = M = c = 1. Distances are in units of GM/c², so the event horizon of a non-rotating black hole is at r = 2.
