@@ -10,6 +10,7 @@ I did this in two parts:
 You can try the app without installing anything: https://rhizmeri-kerrnewman.streamlit.app/
 
 A two-page summary of the summer project is in [docs/summer_project_summary.pdf](docs/summer_project_summary.pdf).
+
 A longer summary of the summer project is in in [docs/docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf](docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf)
 
 Colab notebooks for the early steps: [harmonic oscillator](https://colab.research.google.com/drive/1xvlqpfMqOnx59OJxMHgjekW3rd_MyftZ?usp=sharing), [Newtonian orbit](https://colab.research.google.com/drive/10RsNSvxDumjGO4HD2lw8fHDyAzQOlGa5?usp=sharing), [Schwarzschild orbit](https://colab.research.google.com/drive/1w6Ievq9PhwIuHyOWmgIqoFc1Dl43VR9v?usp=sharing).
