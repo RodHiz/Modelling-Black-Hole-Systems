@@ -4,14 +4,14 @@ Python code that predicts how a small particle moves around a black hole. The pa
 
 I did this in two parts:
 
-1. **Summer project:** a non-rotating black hole (Schwarzschild), built up from a mass on a spring and Newtonian gravity.
+1. **Summer project:** a non-rotating black hole (Schwarzschild), built up from a mass on a spring and Newtonian gravity. This was supervised by a University of Liverpool Professor, Dr. Paul Rakow.
 2. **Individual project:** the same model extended to black holes that spin, carry charge, or both (Kerr, Reissner-Nordström and Kerr-Newman), plus a web app to play with it.
 
 You can try the app without installing anything: https://rhizmeri-kerrnewman.streamlit.app/
 
 A two-page summary of the summer project is in [docs/summer_project_summary.pdf](docs/summer_project_summary.pdf).
 
-A longer summary of the summer project is in in [docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf](docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf)
+A longer summary of the summer project is in [docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf](docs/Computational_Modeling_of_Geodesics_for_Time_like_particles_orbiting_Black_Hole_Systems.pdf)
 
 Colab notebooks for the early steps: [harmonic oscillator](https://colab.research.google.com/drive/1xvlqpfMqOnx59OJxMHgjekW3rd_MyftZ?usp=sharing), [Newtonian orbit](https://colab.research.google.com/drive/10RsNSvxDumjGO4HD2lw8fHDyAzQOlGa5?usp=sharing), [Schwarzschild orbit](https://colab.research.google.com/drive/1w6Ievq9PhwIuHyOWmgIqoFc1Dl43VR9v?usp=sharing).
 
